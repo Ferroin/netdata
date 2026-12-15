@@ -76,7 +76,7 @@ jobs:
           SOURCE_SHA: ${{ inputs.source_sha }}
           CHANNEL: ${{ inputs.channel }}
         run: python3 packaging/release_info.py --channel "$CHANNEL" --source "$SOURCE_SHA"
-      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version-file: src/go/go.mod
           cache-dependency-path: src/go/go.sum
@@ -222,7 +222,7 @@ jobs:
           SOURCE_SHA: ${{ inputs.source_sha }}
           CHANNEL: ${{ inputs.channel }}
         run: python3 packaging/release_info.py --channel "$CHANNEL" --source "$SOURCE_SHA"
-      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version-file: src/go/go.mod
           cache-dependency-path: src/go/go.sum
@@ -252,7 +252,7 @@ jobs:
           (cd src/go && go build -trimpath -o "$RUNNER_TEMP/dem-runtime-release" ./tools/dem-runtime-release)
       - name: Import the existing package signing key
         id: package-key
-        uses: crazy-max/ghaction-import-gpg@2dc316deee8e90f13e1a351ab510b4d5bc0c82cd # v7.0.0
+        uses: crazy-max/ghaction-import-gpg@a5df6135843fedd691afbe38f541d68ee155b7fb # v7.1.0
         with:
           gpg_private_key: ${{ secrets.NETDATABOT_PACKAGE_SIGNING_KEY }}
       - name: Fetch the canonical package-signing public keyring
